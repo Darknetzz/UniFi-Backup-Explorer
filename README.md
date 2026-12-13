@@ -1,6 +1,6 @@
 # UniFi Backup Explorer Tool
 
-<p align="center"><img src="docs/images/banner-gradient.png" alt="UniFi-Backup-Explorer" width="720"></p>
+<p align="center"><img src="docs/images/banner-gradient.png" alt="UniFi Backup Explorer" width="800"></p>
 
 
 A pure **clientside JavaScript** tool to decrypt and explore UniFi backup files (`.unf` and `.unifi`) in your browser.
