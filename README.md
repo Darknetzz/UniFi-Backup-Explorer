@@ -249,7 +249,16 @@ The tool parses MongoDB dumps into a collection browser. If this fails:
 
 ## License
 
-This tool is provided as-is for exploring your own UniFi backups. Respect copyright and only decrypt backups you have permission to access.
+MIT. See [LICENSE](LICENSE).
+
+### Disclaimer
+
+This tool is provided for exploring your own UniFi network backups only.
+Users are responsible for ensuring they have the right to decrypt and access
+backup files. Unauthorized access to others' backups may be illegal.
+
+Encryption credentials used in this tool are extracted from the official
+UniFi software source code.
 
 ---
 

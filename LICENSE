@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-### Disclaimer
-
-This tool is provided for exploring your own UniFi network backups only.
-Users are responsible for ensuring they have the right to decrypt and access
-backup files. Unauthorized access to others' backups may be illegal.
-
-Encryption credentials used in this tool are extracted from the official
-UniFi software source code.
