@@ -249,7 +249,13 @@ The tool parses MongoDB dumps into a collection browser. If this fails:
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright (C) 2025 Kristian Røste
+
+Licensed under the GNU General Public License v3.0 or later (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
+
+Releases up to and including v2.2.0 were published under the MIT License.
+
+Bundled third-party code keeps its own license: `bzip2.js` (MIT, © antimatter15) is included in `backup-explorer.html` with its notice.
 
 ### Disclaimer
 
