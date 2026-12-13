@@ -185,6 +185,8 @@ Tested on:
 
 - `backup-explorer.html` - Main tool (single HTML file with embedded CSS and JavaScript)
 - `scripts/release.ps1` - Local helper to create a GitHub release and attach `backup-explorer.html`
+- `scripts/deploy_onecom.py` - Uploads `backup-explorer.html` to the public page (see [Deployment](#deployment))
+- `.env.example` - Template for the deploy settings in `.env`
 - `README.md` - This file
 
 ```powershell
@@ -192,6 +194,21 @@ Tested on:
 # attach HTML to an existing release:
 ./scripts/release.ps1 v2.3.0 -AssetOnly
 ```
+
+## Deployment
+
+Only for maintainers publishing the hosted page; using the tool needs no setup.
+
+Pushes to `main` that touch `backup-explorer.html` run [`deploy-onecom.yml`](.github/workflows/deploy-onecom.yml), which uploads it over SFTP as `unifi/index.html`. The credentials come from the repository secrets `SSH_DEPLOY_HOST`, `SSH_DEPLOY_PORT`, `SSH_DEPLOY_USERNAME` and `SSH_DEPLOY_PASSWORD`.
+
+To deploy from your machine, copy `.env.example` to `.env` (gitignored), fill it in, and run:
+
+```bash
+pip install paramiko
+python scripts/deploy_onecom.py
+```
+
+Environment variables override values in `.env`. `SSH_DEPLOY_REMOTE` optionally changes the remote path.
 
 ## Troubleshooting
 
