@@ -77,6 +77,26 @@ MARK = f"""
   </g>"""
 
 
+# The same mark simplified for 16-48 px: heavier strokes, three rows, no glyphs
+# in the lens (they turn to mush below ~64 px).
+FAVICON_MARK = f"""
+  <g transform="translate(-40 -20)">
+    <path d="M166 84 H292 L370 162 V400 Q370 432 338 432 H166 Q134 432 134 400 V116 Q134 84 166 84 Z"
+          fill="url(#docFill)" stroke="url(#ac)" stroke-width="28" stroke-linejoin="round"/>
+    <g fill="url(#acH)">
+      <rect x="180" y="190" width="120" height="34" rx="17"/>
+      <rect x="180" y="256" width="150" height="34" rx="17" opacity="0.75"/>
+      <rect x="180" y="322" width="70" height="34" rx="17" opacity="0.5"/>
+    </g>
+    <line x1="416" y1="410" x2="468" y2="462" stroke="url(#ac)" stroke-width="52" stroke-linecap="round"/>
+    <circle cx="356" cy="350" r="86" fill="url(#lensGlass)" stroke="{SECOND}" stroke-width="36"/>
+  </g>"""
+
+
+def favicon():
+    return svg(512, 512, background(512, 512, "gradient", rx=112) + FAVICON_MARK)
+
+
 def svg(w, h, body, label="UniFi Backup Explorer"):
     return (
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -188,6 +208,45 @@ def main():
         png = IMG / "og" / "UniFi-Backup-Explorer.png" if name.endswith("-og") else IMG / f"{name}.png"
         render(browser, SRC / f"{name}.svg", png, w, h)
         print("wrote", png.relative_to(ROOT))
+
+    make_favicon(browser)
+
+
+def make_favicon(browser):
+    """favicon.svg/.ico/PNGs, and the SVG inlined into backup-explorer.html."""
+    content = favicon()
+    (SRC / "favicon.svg").write_text(content, encoding="utf-8")
+    (IMG / "favicon.svg").write_text(content, encoding="utf-8")
+    big = IMG / "favicon-512.png"
+    render(browser, SRC / "favicon.svg", big, 512, 512)
+    magick = shutil.which("magick")
+    if not magick:
+        print("skipped favicon.ico/PNGs: ImageMagick (magick) not found")
+    else:
+        for size in (32, 180):
+            subprocess.run([magick, big, "-resize", f"{size}x{size}", IMG / f"favicon-{size}.png"], check=True)
+        subprocess.run([magick, big, "-define", "icon:auto-resize=48,32,16", IMG / "favicon.ico"], check=True)
+    inline_favicon(content)
+    print("wrote favicon set")
+
+
+def inline_favicon(content):
+    import re
+    from urllib.parse import quote
+
+    body = re.sub(r"<\?xml[^>]*>\s*|<title>.*?</title>", "", content)
+    body = re.sub(r"\s+", " ", re.sub(r">\s+<", "><", body)).strip().replace('"', "'")
+    href = "data:image/svg+xml," + quote(body, safe=" =:/,()'-.")
+    tag = f'<link rel="icon" type="image/svg+xml" href="{href}">'
+    html_path = ROOT / "backup-explorer.html"
+    with open(html_path, encoding="utf-8", newline="") as f:
+        html = f.read()
+    html, n = re.subn(r'<link rel="icon" type="image/svg\+xml" href="[^"]*">', lambda _: tag, html)
+    if n == 0:
+        eol = "\r\n" if "\r\n" in html else "\n"
+        html = html.replace("    <title>", f"    {tag}{eol}    <title>", 1)
+    with open(html_path, "w", encoding="utf-8", newline="") as f:
+        f.write(html)
 
 
 if __name__ == "__main__":
