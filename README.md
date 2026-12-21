@@ -199,7 +199,7 @@ Tested on:
 
 Only for maintainers publishing the hosted page; using the tool needs no setup.
 
-Pushes to `main` that touch `backup-explorer.html` run [`deploy-onecom.yml`](.github/workflows/deploy-onecom.yml), which uploads it over SFTP as `unifi/index.html`. The credentials come from the repository secrets `SSH_DEPLOY_HOST`, `SSH_DEPLOY_PORT`, `SSH_DEPLOY_USERNAME` and `SSH_DEPLOY_PASSWORD`.
+Pushes to `main` that touch `backup-explorer.html` run the `deploy` job in [`.gitlab-ci.yml`](.gitlab-ci.yml), which uploads it over SFTP as `unifi/index.html`. On other pushes to `main` the job can be started by hand. The credentials come from the GitLab CI/CD variables `SSH_DEPLOY_HOST`, `SSH_DEPLOY_PORT`, `SSH_DEPLOY_USERNAME` and `SSH_DEPLOY_PASSWORD`.
 
 To deploy from your machine, copy `.env.example` to `.env` (gitignored), fill it in, and run:
 

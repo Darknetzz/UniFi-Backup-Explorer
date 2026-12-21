@@ -1,0 +1,28 @@
+# Uploads backup-explorer.html to https://roste.org/unifi/ over SFTP.
+# Runs by itself on pushes to main that change the page or the deploy script;
+# on any other push to main it is a manual job.
+#
+# CI/CD variables (Settings > CI/CD > Variables): SSH_DEPLOY_HOST, SSH_DEPLOY_PORT,
+# SSH_DEPLOY_USERNAME, SSH_DEPLOY_PASSWORD (masked).
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+deploy:
+  stage: deploy
+  image: python:3.15.3-slim-trixie
+  resource_group: onecom-unifi
+  interruptible: false
+  environment:
+    name: production
+    url: https://roste.org/unifi/
+  rules:
+    - changes:
+        - backup-explorer.html
+        - scripts/deploy_onecom.py
+    - when: manual
+      allow_failure: true
+  script:
+    - pip install --quiet --root-user-action=ignore 'paramiko==5.1.0'
+    - python scripts/deploy_onecom.py
